@@ -123,6 +123,12 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style id="a11y-fixes">
+/* Accessibility: text contrast of at least 4.5:1 (WCAG 2.2 AA 1.4.3) */
+html .text-slate-400,html .text-slate-500,html .text-gray-400,html .text-gray-500{color:#475569}
+html [class*="bg-slate-7"] .text-slate-400,html [class*="bg-slate-8"] .text-slate-400,html [class*="bg-slate-9"] .text-slate-400,html [class*="bg-slate-7"] .text-slate-500,html [class*="bg-slate-8"] .text-slate-500,html [class*="bg-slate-9"] .text-slate-500,html [class*="bg-gray-7"] .text-gray-400,html [class*="bg-gray-8"] .text-gray-400,html [class*="bg-gray-9"] .text-gray-400,html [class*="bg-gray-8"] .text-gray-500,html [class*="bg-gray-9"] .text-gray-500{color:#cbd5e1}
+html .text-green-600{color:#15803d}
+</style>
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased pb-10">
 
@@ -176,23 +182,23 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Name</label>
-                            <input type="text" id="p_name" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
+                            <input type="text" id="p_name" aria-label="Name" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-slate-600 uppercase mb-1">DOB</label>
-                                <input type="date" id="p_dob" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
+                                <input type="date" id="p_dob" aria-label="DOB" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Age</label>
-                                <input type="number" id="p_age" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
+                                <input type="number" id="p_age" aria-label="Age" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
                             </div>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Gender</label>
-                            <select id="p_gender" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium bg-white">
+                            <select id="p_gender" aria-label="Gender" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium bg-white">
                                 <option value=""></option>
                                 <option>Male</option>
                                 <option>Female</option>
@@ -203,7 +209,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Attending With</label>
-                            <select id="p_attending" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium bg-white">
+                            <select id="p_attending" aria-label="Attending With" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium bg-white">
                                 <option value=""></option>
                                 <option>Parent/Carer</option>
                                 <option>Alone</option>
@@ -218,11 +224,11 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Time of Presentation</label>
-                            <input type="time" id="p_time" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
+                            <input type="time" id="p_time" aria-label="Time of Presentation" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Referral Source</label>
-                            <select id="p_referral" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium bg-white">
+                            <select id="p_referral" aria-label="Referral Source" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium bg-white">
                                 <option value=""></option>
                                 <option>Self</option>
                                 <option>Parent</option>
@@ -280,7 +286,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div class="bg-white p-3 rounded-lg border border-red-200">
                             <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Previous ED Attendances for MH</label>
-                            <input type="number" id="sg_prev_ed" min="0" class="w-full px-3 py-2 border border-slate-300 rounded text-sm font-bold">
+                            <input type="number" id="sg_prev_ed" aria-label="Previous ED Attendances for MH" min="0" class="w-full px-3 py-2 border border-slate-300 rounded text-sm font-bold">
                         </div>
                         <div class="bg-white p-3 rounded-lg border border-red-200">
                             <span class="block text-xs font-bold text-slate-700 uppercase mb-2">Previous Admissions for MH?</span>
@@ -327,7 +333,7 @@
                     <p class="text-xs text-slate-500 font-medium mb-2">Do you or your friends use alcohol or drugs? What substances? How often? How much? Any IV drug use?</p>
                     <div class="mb-3">
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Substance Use Category</label>
-                        <select id="hs_drugs_category" class="w-full md:w-1/2 px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                        <select id="hs_drugs_category" aria-label="Substance Use Category" class="w-full md:w-1/2 px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                             <option value="">Select...</option>
                             <option>None</option>
                             <option>Alcohol only</option>
@@ -349,7 +355,7 @@
                             <label class="text-xs font-bold text-indigo-800 uppercase">Mood Score (0 = Very Low, 10 = Very Good)</label>
                             <span id="hs_mood_display" class="text-lg font-black text-indigo-800">5</span>
                         </div>
-                        <input type="range" min="0" max="10" value="5" id="hs_mood_score" class="mood-slider w-full">
+                        <input type="range" min="0" max="10" value="5" id="hs_mood_score" aria-label="Mood score (0 = very low, 10 = very good)" class="mood-slider w-full">
                     </div>
                 </section>
 
@@ -414,7 +420,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-2">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">CAMHS Crisis / Liaison Contacted?</label>
-                                <select id="sh_camhs_crisis" class="w-full px-3 py-2 border border-slate-300 rounded text-sm bg-white">
+                                <select id="sh_camhs_crisis" aria-label="CAMHS Crisis / Liaison Contacted?" class="w-full px-3 py-2 border border-slate-300 rounded text-sm bg-white">
                                     <option value="">Select...</option>
                                     <option>Yes — Crisis Team</option>
                                     <option>Yes — Liaison Team</option>
@@ -424,7 +430,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Section 136?</label>
-                                <select id="sh_section136" class="w-full px-3 py-2 border border-slate-300 rounded text-sm bg-white">
+                                <select id="sh_section136" aria-label="Section 136?" class="w-full px-3 py-2 border border-slate-300 rounded text-sm bg-white">
                                     <option value="">Select...</option>
                                     <option>Yes — Police accompanied, CAMHS crisis/on-call contacted</option>
                                     <option>No</option>
@@ -438,7 +444,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-2">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Consent Given By</label>
-                                <select id="sh_consent_by" class="w-full px-3 py-2 border border-slate-300 rounded text-sm bg-white">
+                                <select id="sh_consent_by" aria-label="Consent Given By" class="w-full px-3 py-2 border border-slate-300 rounded text-sm bg-white">
                                     <option value="">Select...</option>
                                     <option>Parent/Carer with parental responsibility</option>
                                     <option>Young person (Gillick competent)</option>
@@ -447,11 +453,11 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Consent Obtained By (name/role)</label>
-                                <input type="text" id="sh_consent_obtained_by" class="w-full px-3 py-2 border border-slate-300 rounded text-sm">
+                                <input type="text" id="sh_consent_obtained_by" aria-label="Consent Obtained By (name/role)" class="w-full px-3 py-2 border border-slate-300 rounded text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Date/Time Consent Obtained</label>
-                                <input type="datetime-local" id="sh_consent_datetime" class="w-full px-3 py-2 border border-slate-300 rounded text-sm">
+                                <input type="datetime-local" id="sh_consent_datetime" aria-label="Date/Time Consent Obtained" class="w-full px-3 py-2 border border-slate-300 rounded text-sm">
                             </div>
                         </div>
                     </div>
@@ -479,13 +485,13 @@
                 <section class="bg-white p-5 rounded-xl shadow-sm border border-slate-300">
                     <div class="mb-4">
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Appearance &amp; Behaviour</label>
-                        <textarea id="mse_appearance" rows="2" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm"></textarea>
+                        <textarea id="mse_appearance" aria-label="Appearance &amp; Behaviour" rows="2" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm"></textarea>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Speech</label>
-                            <select id="mse_speech" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white mb-2">
+                            <select id="mse_speech" aria-label="Speech" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white mb-2">
                                 <option value="">Select...</option>
                                 <option>Normal</option>
                                 <option>Pressured</option>
@@ -504,7 +510,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Affect</label>
-                            <select id="mse_affect" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                            <select id="mse_affect" aria-label="Affect" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                                 <option value="">Select...</option>
                                 <option>Congruent</option>
                                 <option>Incongruent</option>
@@ -516,7 +522,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Thought Form</label>
-                            <select id="mse_thoughtform" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                            <select id="mse_thoughtform" aria-label="Thought Form" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                                 <option value="">Select...</option>
                                 <option>Normal</option>
                                 <option>Circumstantial</option>
@@ -542,7 +548,7 @@
 
                     <div class="mb-4">
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Perception</label>
-                        <textarea id="mse_perception" rows="2" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm"></textarea>
+                        <textarea id="mse_perception" aria-label="Perception" rows="2" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm"></textarea>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -567,7 +573,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Insight</label>
-                            <select id="mse_insight" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                            <select id="mse_insight" aria-label="Insight" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                                 <option value="">Select...</option>
                                 <option>Good</option>
                                 <option>Partial</option>
@@ -578,7 +584,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Risk Summary</label>
-                        <textarea id="mse_risksummary" rows="3" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm"></textarea>
+                        <textarea id="mse_risksummary" aria-label="Risk Summary" rows="3" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm"></textarea>
                     </div>
                 </section>
 
@@ -648,7 +654,7 @@
                         </div>
                         <div class="bg-slate-50 p-3 rounded-lg border border-slate-300">
                             <span class="block text-xs font-bold text-slate-600 uppercase mb-2">CAMHS Contacted?</span>
-                            <select id="mp_camhs_contacted" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                            <select id="mp_camhs_contacted" aria-label="CAMHS Contacted?" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                                 <option value="">Select...</option>
                                 <option>Yes</option>
                                 <option>No</option>
@@ -681,7 +687,7 @@
 
                     <div class="mb-4">
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Disposition</label>
-                        <select id="mp_disposition" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                        <select id="mp_disposition" aria-label="Disposition" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                             <option value="">Select...</option>
                             <option>Discharge to home with safety plan</option>
                             <option>Discharge with CAMHS follow-up</option>
@@ -703,11 +709,11 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Responsible Clinician</label>
-                            <input type="text" id="mp_clinician" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm">
+                            <input type="text" id="mp_clinician" aria-label="Responsible Clinician" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Senior Review By</label>
-                            <input type="text" id="mp_senior_review" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm">
+                            <input type="text" id="mp_senior_review" aria-label="Senior Review By" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm">
                         </div>
                     </div>
                 </section>
@@ -732,13 +738,13 @@
 
                     <div class="mb-4">
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Outcome Notes</label>
-                        <textarea id="out_notes" rows="3" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white"></textarea>
+                        <textarea id="out_notes" aria-label="Outcome Notes" rows="3" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white"></textarea>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Time of Disposition</label>
-                            <input type="time" id="out_time" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                            <input type="time" id="out_time" aria-label="Time of Disposition" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                         </div>
                         <div class="bg-white p-3 rounded-lg border border-slate-300">
                             <span class="block text-xs font-bold text-slate-600 uppercase mb-2">Information Given to Patient/Carer?</span>

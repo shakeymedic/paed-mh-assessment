@@ -173,23 +173,23 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Name</label>
-                            <input type="text" id="p_name" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
+                            <input type="text" id="p_name" aria-label="Name" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-slate-600 uppercase mb-1">DOB</label>
-                                <input type="date" id="p_dob" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
+                                <input type="date" id="p_dob" aria-label="DOB" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Age</label>
-                                <input type="number" id="p_age" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
+                                <input type="number" id="p_age" aria-label="Age" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
                             </div>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Gender</label>
-                            <select id="p_gender" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium bg-white">
+                            <select id="p_gender" aria-label="Gender" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium bg-white">
                                 <option value=""></option>
                                 <option>Male</option>
                                 <option>Female</option>
@@ -200,7 +200,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Attending With</label>
-                            <select id="p_attending" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium bg-white">
+                            <select id="p_attending" aria-label="Attending With" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium bg-white">
                                 <option value=""></option>
                                 <option>Parent/Carer</option>
                                 <option>Alone</option>
@@ -215,11 +215,11 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Time of Presentation</label>
-                            <input type="time" id="p_time" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
+                            <input type="time" id="p_time" aria-label="Time of Presentation" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Referral Source</label>
-                            <select id="p_referral" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium bg-white">
+                            <select id="p_referral" aria-label="Referral Source" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm font-medium bg-white">
                                 <option value=""></option>
                                 <option>Self</option>
                                 <option>Parent</option>
@@ -277,7 +277,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div class="bg-white p-3 rounded-lg border border-red-200">
                             <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Previous ED Attendances for MH</label>
-                            <input type="number" id="sg_prev_ed" min="0" class="w-full px-3 py-2 border border-slate-300 rounded text-sm font-bold">
+                            <input type="number" id="sg_prev_ed" aria-label="Previous ED Attendances for MH" min="0" class="w-full px-3 py-2 border border-slate-300 rounded text-sm font-bold">
                         </div>
                         <div class="bg-white p-3 rounded-lg border border-red-200">
                             <span class="block text-xs font-bold text-slate-700 uppercase mb-2">Previous Admissions for MH?</span>
@@ -324,7 +324,7 @@
                     <p class="text-xs text-slate-500 font-medium mb-2">Do you or your friends use alcohol or drugs? What substances? How often? How much? Any IV drug use?</p>
                     <div class="mb-3">
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Substance Use Category</label>
-                        <select id="hs_drugs_category" class="w-full md:w-1/2 px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                        <select id="hs_drugs_category" aria-label="Substance Use Category" class="w-full md:w-1/2 px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                             <option value="">Select...</option>
                             <option>None</option>
                             <option>Alcohol only</option>
@@ -346,7 +346,7 @@
                             <label class="text-xs font-bold text-indigo-800 uppercase">Mood Score (0 = Very Low, 10 = Very Good)</label>
                             <span id="hs_mood_display" class="text-lg font-black text-indigo-800">5</span>
                         </div>
-                        <input type="range" min="0" max="10" value="5" id="hs_mood_score" class="mood-slider w-full">
+                        <input type="range" min="0" max="10" value="5" id="hs_mood_score" aria-label="Mood score (0 = very low, 10 = very good)" class="mood-slider w-full">
                     </div>
                 </section>
 
@@ -411,7 +411,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-2">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">CAMHS Crisis / Liaison Contacted?</label>
-                                <select id="sh_camhs_crisis" class="w-full px-3 py-2 border border-slate-300 rounded text-sm bg-white">
+                                <select id="sh_camhs_crisis" aria-label="CAMHS Crisis / Liaison Contacted?" class="w-full px-3 py-2 border border-slate-300 rounded text-sm bg-white">
                                     <option value="">Select...</option>
                                     <option>Yes — Crisis Team</option>
                                     <option>Yes — Liaison Team</option>
@@ -421,7 +421,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Section 136?</label>
-                                <select id="sh_section136" class="w-full px-3 py-2 border border-slate-300 rounded text-sm bg-white">
+                                <select id="sh_section136" aria-label="Section 136?" class="w-full px-3 py-2 border border-slate-300 rounded text-sm bg-white">
                                     <option value="">Select...</option>
                                     <option>Yes — Police accompanied, CAMHS crisis/on-call contacted</option>
                                     <option>No</option>
@@ -435,7 +435,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-2">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Consent Given By</label>
-                                <select id="sh_consent_by" class="w-full px-3 py-2 border border-slate-300 rounded text-sm bg-white">
+                                <select id="sh_consent_by" aria-label="Consent Given By" class="w-full px-3 py-2 border border-slate-300 rounded text-sm bg-white">
                                     <option value="">Select...</option>
                                     <option>Parent/Carer with parental responsibility</option>
                                     <option>Young person (Gillick competent)</option>
@@ -444,11 +444,11 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Consent Obtained By (name/role)</label>
-                                <input type="text" id="sh_consent_obtained_by" class="w-full px-3 py-2 border border-slate-300 rounded text-sm">
+                                <input type="text" id="sh_consent_obtained_by" aria-label="Consent Obtained By (name/role)" class="w-full px-3 py-2 border border-slate-300 rounded text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Date/Time Consent Obtained</label>
-                                <input type="datetime-local" id="sh_consent_datetime" class="w-full px-3 py-2 border border-slate-300 rounded text-sm">
+                                <input type="datetime-local" id="sh_consent_datetime" aria-label="Date/Time Consent Obtained" class="w-full px-3 py-2 border border-slate-300 rounded text-sm">
                             </div>
                         </div>
                     </div>
@@ -476,13 +476,13 @@
                 <section class="bg-white p-5 rounded-xl shadow-sm border border-slate-300">
                     <div class="mb-4">
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Appearance &amp; Behaviour</label>
-                        <textarea id="mse_appearance" rows="2" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm"></textarea>
+                        <textarea id="mse_appearance" aria-label="Appearance &amp; Behaviour" rows="2" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm"></textarea>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Speech</label>
-                            <select id="mse_speech" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white mb-2">
+                            <select id="mse_speech" aria-label="Speech" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white mb-2">
                                 <option value="">Select...</option>
                                 <option>Normal</option>
                                 <option>Pressured</option>
@@ -501,7 +501,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Affect</label>
-                            <select id="mse_affect" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                            <select id="mse_affect" aria-label="Affect" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                                 <option value="">Select...</option>
                                 <option>Congruent</option>
                                 <option>Incongruent</option>
@@ -513,7 +513,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Thought Form</label>
-                            <select id="mse_thoughtform" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                            <select id="mse_thoughtform" aria-label="Thought Form" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                                 <option value="">Select...</option>
                                 <option>Normal</option>
                                 <option>Circumstantial</option>
@@ -539,7 +539,7 @@
 
                     <div class="mb-4">
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Perception</label>
-                        <textarea id="mse_perception" rows="2" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm"></textarea>
+                        <textarea id="mse_perception" aria-label="Perception" rows="2" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm"></textarea>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -564,7 +564,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Insight</label>
-                            <select id="mse_insight" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                            <select id="mse_insight" aria-label="Insight" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                                 <option value="">Select...</option>
                                 <option>Good</option>
                                 <option>Partial</option>
@@ -575,7 +575,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Risk Summary</label>
-                        <textarea id="mse_risksummary" rows="3" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm"></textarea>
+                        <textarea id="mse_risksummary" aria-label="Risk Summary" rows="3" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm"></textarea>
                     </div>
                 </section>
 
@@ -645,7 +645,7 @@
                         </div>
                         <div class="bg-slate-50 p-3 rounded-lg border border-slate-300">
                             <span class="block text-xs font-bold text-slate-600 uppercase mb-2">CAMHS Contacted?</span>
-                            <select id="mp_camhs_contacted" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                            <select id="mp_camhs_contacted" aria-label="CAMHS Contacted?" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                                 <option value="">Select...</option>
                                 <option>Yes</option>
                                 <option>No</option>
@@ -678,7 +678,7 @@
 
                     <div class="mb-4">
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Disposition</label>
-                        <select id="mp_disposition" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                        <select id="mp_disposition" aria-label="Disposition" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                             <option value="">Select...</option>
                             <option>Discharge to home with safety plan</option>
                             <option>Discharge with CAMHS follow-up</option>
@@ -700,11 +700,11 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Responsible Clinician</label>
-                            <input type="text" id="mp_clinician" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm">
+                            <input type="text" id="mp_clinician" aria-label="Responsible Clinician" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Senior Review By</label>
-                            <input type="text" id="mp_senior_review" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm">
+                            <input type="text" id="mp_senior_review" aria-label="Senior Review By" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm">
                         </div>
                     </div>
                 </section>
@@ -729,13 +729,13 @@
 
                     <div class="mb-4">
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Outcome Notes</label>
-                        <textarea id="out_notes" rows="3" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white"></textarea>
+                        <textarea id="out_notes" aria-label="Outcome Notes" rows="3" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white"></textarea>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Time of Disposition</label>
-                            <input type="time" id="out_time" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
+                            <input type="time" id="out_time" aria-label="Time of Disposition" class="w-full px-3 py-2 border border-slate-400 rounded-md text-sm bg-white">
                         </div>
                         <div class="bg-white p-3 rounded-lg border border-slate-300">
                             <span class="block text-xs font-bold text-slate-600 uppercase mb-2">Information Given to Patient/Carer?</span>
@@ -1223,9 +1223,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function ph(text) {
-        return `<span style="color:#94a3b8">[${text}]</span>`;
+        return `<span style="color:#475569">[${text}]</span>`;
     }
-    function normalTag() { return `<span style="color:#16a34a">Normal/Negative</span>`; }
+    function normalTag() { return `<span style="color:#15803d">Normal/Negative</span>`; }
     function fieldVal(v, placeholder) {
         return v ? esc(v) : ph(placeholder || 'not recorded');
     }
@@ -1236,7 +1236,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateNotes() {
         const p = data;
         const noteTime = getNow();
-        let h = `<b style="font-weight:bold;">PAEDIATRIC MENTAL HEALTH ASSESSMENT</b> <span style="font-size:0.85em;color:#64748b;">(Note generated: ${noteTime})</span><br>`;
+        let h = `<b style="font-weight:bold;">PAEDIATRIC MENTAL HEALTH ASSESSMENT</b> <span style="font-size:0.85em;color:#475569;">(Note generated: ${noteTime})</span><br>`;
 
         // PATIENT DETAILS
         h += heading('PATIENT DETAILS');
@@ -1248,9 +1248,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // SAFEGUARDING STATUS
         h += heading('SAFEGUARDING STATUS');
         const cppFlag = p.safeguarding.cpp === 'Yes'
-            ? `<span style="color:#dc2626;font-weight:bold">⚠️ POSITIVE: Yes</span>`
+            ? `<span style="color:#b91c1c;font-weight:bold">⚠️ POSITIVE: Yes</span>`
             : (p.safeguarding.cpp === 'No' ? normalTag() : ph('not recorded'));
-        h += `Child protection plan: ${cppFlag} | LAC: ${p.safeguarding.lac ? '<span style="color:#dc2626;font-weight:bold">⚠️ Yes</span>' : 'No'} | Known to social services: ${fieldVal(p.safeguarding.ss)}<br>`;
+        h += `Child protection plan: ${cppFlag} | LAC: ${p.safeguarding.lac ? '<span style="color:#b91c1c;font-weight:bold">⚠️ Yes</span>' : 'No'} | Known to social services: ${fieldVal(p.safeguarding.ss)}<br>`;
         let camhsLine = `CAMHS involvement: ${fieldVal(p.safeguarding.camhs)}`;
         if (p.safeguarding.camhs === 'Yes') camhsLine += ` (Team: ${fieldVal(p.safeguarding.camhsTeam)}, Coordinator: ${fieldVal(p.safeguarding.camhsCoordinator)})`;
         h += camhsLine + `<br>`;
@@ -1276,12 +1276,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (p.headsss.suicide.protective) shFlags.push('Protective factors identified');
         const hasActiveRisk = p.headsss.suicide.currentSI || p.headsss.suicide.currentSH || p.headsss.suicide.plan || p.headsss.suicide.means;
         const shText = shFlags.length
-            ? (hasActiveRisk ? `<span style="color:#dc2626;font-weight:bold">⚠️ POSITIVE: ${shFlags.join(', ')}</span>` : `<span style="color:#d97706;font-weight:bold">⚠️ ${shFlags.join(', ')}</span>`)
-            : `<span style="color:#16a34a">None reported</span>`;
+            ? (hasActiveRisk ? `<span style="color:#b91c1c;font-weight:bold">⚠️ POSITIVE: ${shFlags.join(', ')}</span>` : `<span style="color:#b45309;font-weight:bold">⚠️ ${shFlags.join(', ')}</span>`)
+            : `<span style="color:#15803d">None reported</span>`;
         h += `<b style="font-weight:bold;">⚠️ SUICIDE &amp; SELF-HARM:</b> ${shText}${p.headsss.suicide.notes ? ' — ' + esc(p.headsss.suicide.notes) : ''}<br>`;
         h += `&nbsp;&nbsp;Form(s) of self-harm: ${(p.headsss.suicide.forms && p.headsss.suicide.forms.length) ? esc(p.headsss.suicide.forms.join(', ')) : ph('not applicable')}<br>`;
         h += `&nbsp;&nbsp;Assessment coverage: ${fieldVal(p.headsss.suicide.assessmentCoverage)}<br>`;
-        h += `&nbsp;&nbsp;PRT criteria met: ${p.headsss.suicide.prtCriteriaMet ? '<span style="color:#dc2626;font-weight:bold">⚠️ Yes</span>' : 'No'} | Same-day PRT referral made: ${p.headsss.suicide.prtReferralMade ? 'Yes' : 'No'}<br>`;
+        h += `&nbsp;&nbsp;PRT criteria met: ${p.headsss.suicide.prtCriteriaMet ? '<span style="color:#b91c1c;font-weight:bold">⚠️ Yes</span>' : 'No'} | Same-day PRT referral made: ${p.headsss.suicide.prtReferralMade ? 'Yes' : 'No'}<br>`;
         h += `&nbsp;&nbsp;CAMHS crisis/liaison: ${fieldVal(p.headsss.suicide.camhsCrisis)}<br>`;
         h += `&nbsp;&nbsp;Section 136: ${fieldVal(p.headsss.suicide.section136)}<br>`;
         h += `&nbsp;&nbsp;Consent for CAMHS referral: ${fieldVal(p.headsss.suicide.consentBy)}`;
@@ -1298,8 +1298,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (p.headsss.safety.countylines) sfFlags.push('County lines');
         if (p.headsss.safety.cse) sfFlags.push('CSE concern');
         const sfText = sfFlags.length
-            ? `<span style="color:#dc2626;font-weight:bold">⚠️ POSITIVE: ${sfFlags.join(', ')}</span>`
-            : `<span style="color:#16a34a">No concerns identified</span>`;
+            ? `<span style="color:#b91c1c;font-weight:bold">⚠️ POSITIVE: ${sfFlags.join(', ')}</span>`
+            : `<span style="color:#15803d">No concerns identified</span>`;
         h += `Safety: ${sfText}${p.headsss.safety.notes ? ' — ' + esc(p.headsss.safety.notes) : ''}<br>`;
 
         // MENTAL STATE EXAMINATION
@@ -1315,8 +1315,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (p.mse.content.hallVisual) tcFlags.push('Hallucinations (visual)');
         if (p.mse.content.delusions) tcFlags.push('Delusions');
         const tcText = tcFlags.length
-            ? `<span style="color:#dc2626;font-weight:bold">⚠️ POSITIVE: ${tcFlags.join(', ')}</span>`
-            : `<span style="color:#16a34a">No abnormal thought content identified</span>`;
+            ? `<span style="color:#b91c1c;font-weight:bold">⚠️ POSITIVE: ${tcFlags.join(', ')}</span>`
+            : `<span style="color:#15803d">No abnormal thought content identified</span>`;
         h += `Thought content: ${tcText}<br>`;
         h += `Insight: ${fieldVal(p.mse.insight)}<br>`;
         h += `Risk summary: ${fieldVal(p.mse.riskSummary)}<br>`;
@@ -1324,9 +1324,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // RISK STRATIFICATION
         h += heading('RISK STRATIFICATION');
         let riskText;
-        if (p.risk.level === 'HIGH') riskText = `<span style="color:#dc2626;font-weight:bold">HIGH RISK</span>`;
-        else if (p.risk.level === 'MODERATE') riskText = `<span style="color:#d97706;font-weight:bold">MODERATE RISK</span>`;
-        else if (p.risk.level === 'LOW') riskText = `<span style="color:#16a34a;font-weight:bold">LOW RISK</span>`;
+        if (p.risk.level === 'HIGH') riskText = `<span style="color:#b91c1c;font-weight:bold">HIGH RISK</span>`;
+        else if (p.risk.level === 'MODERATE') riskText = `<span style="color:#b45309;font-weight:bold">MODERATE RISK</span>`;
+        else if (p.risk.level === 'LOW') riskText = `<span style="color:#15803d;font-weight:bold">LOW RISK</span>`;
         else riskText = ph('not assessed');
         h += `Risk level: ${riskText}<br>`;
         h += `Rationale: ${fieldVal(p.risk.rationale)}<br>`;
@@ -1340,7 +1340,7 @@ document.addEventListener('DOMContentLoaded', () => {
         h += `Safety plan completed: ${fieldVal(p.plan.safetyPlan)}<br>`;
 
         h += `<br>Self-harm forms (if applicable): ${(p.headsss.suicide.forms && p.headsss.suicide.forms.length) ? esc(p.headsss.suicide.forms.join(', ')) : ph('not applicable')}<br>`;
-        h += `PRT referral criteria met: ${p.headsss.suicide.prtCriteriaMet ? '<span style="color:#dc2626;font-weight:bold">⚠️ Yes</span>' : ph('none met')}<br>`;
+        h += `PRT referral criteria met: ${p.headsss.suicide.prtCriteriaMet ? '<span style="color:#b91c1c;font-weight:bold">⚠️ Yes</span>' : ph('none met')}<br>`;
         h += `Consent obtained: ${fieldVal(p.headsss.suicide.consentBy)} | Consented by: ${fieldVal(p.headsss.suicide.consentBy)} | Obtained by: ${fieldVal(p.headsss.suicide.consentObtainedBy)}<br>`;
 
         // OUTCOME & DISPOSITION

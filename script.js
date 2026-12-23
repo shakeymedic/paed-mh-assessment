@@ -427,9 +427,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function ph(text) {
-        return `<span style="color:#94a3b8">[${text}]</span>`;
+        return `<span style="color:#475569">[${text}]</span>`;
     }
-    function normalTag() { return `<span style="color:#16a34a">Normal/Negative</span>`; }
+    function normalTag() { return `<span style="color:#15803d">Normal/Negative</span>`; }
     function fieldVal(v, placeholder) {
         return v ? esc(v) : ph(placeholder || 'not recorded');
     }
@@ -440,7 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateNotes() {
         const p = data;
         const noteTime = getNow();
-        let h = `<b style="font-weight:bold;">PAEDIATRIC MENTAL HEALTH ASSESSMENT</b> <span style="font-size:0.85em;color:#64748b;">(Note generated: ${noteTime})</span><br>`;
+        let h = `<b style="font-weight:bold;">PAEDIATRIC MENTAL HEALTH ASSESSMENT</b> <span style="font-size:0.85em;color:#475569;">(Note generated: ${noteTime})</span><br>`;
 
         // PATIENT DETAILS
         h += heading('PATIENT DETAILS');
@@ -452,9 +452,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // SAFEGUARDING STATUS
         h += heading('SAFEGUARDING STATUS');
         const cppFlag = p.safeguarding.cpp === 'Yes'
-            ? `<span style="color:#dc2626;font-weight:bold">⚠️ POSITIVE: Yes</span>`
+            ? `<span style="color:#b91c1c;font-weight:bold">⚠️ POSITIVE: Yes</span>`
             : (p.safeguarding.cpp === 'No' ? normalTag() : ph('not recorded'));
-        h += `Child protection plan: ${cppFlag} | LAC: ${p.safeguarding.lac ? '<span style="color:#dc2626;font-weight:bold">⚠️ Yes</span>' : 'No'} | Known to social services: ${fieldVal(p.safeguarding.ss)}<br>`;
+        h += `Child protection plan: ${cppFlag} | LAC: ${p.safeguarding.lac ? '<span style="color:#b91c1c;font-weight:bold">⚠️ Yes</span>' : 'No'} | Known to social services: ${fieldVal(p.safeguarding.ss)}<br>`;
         let camhsLine = `CAMHS involvement: ${fieldVal(p.safeguarding.camhs)}`;
         if (p.safeguarding.camhs === 'Yes') camhsLine += ` (Team: ${fieldVal(p.safeguarding.camhsTeam)}, Coordinator: ${fieldVal(p.safeguarding.camhsCoordinator)})`;
         h += camhsLine + `<br>`;
@@ -480,12 +480,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (p.headsss.suicide.protective) shFlags.push('Protective factors identified');
         const hasActiveRisk = p.headsss.suicide.currentSI || p.headsss.suicide.currentSH || p.headsss.suicide.plan || p.headsss.suicide.means;
         const shText = shFlags.length
-            ? (hasActiveRisk ? `<span style="color:#dc2626;font-weight:bold">⚠️ POSITIVE: ${shFlags.join(', ')}</span>` : `<span style="color:#d97706;font-weight:bold">⚠️ ${shFlags.join(', ')}</span>`)
-            : `<span style="color:#16a34a">None reported</span>`;
+            ? (hasActiveRisk ? `<span style="color:#b91c1c;font-weight:bold">⚠️ POSITIVE: ${shFlags.join(', ')}</span>` : `<span style="color:#b45309;font-weight:bold">⚠️ ${shFlags.join(', ')}</span>`)
+            : `<span style="color:#15803d">None reported</span>`;
         h += `<b style="font-weight:bold;">⚠️ SUICIDE &amp; SELF-HARM:</b> ${shText}${p.headsss.suicide.notes ? ' — ' + esc(p.headsss.suicide.notes) : ''}<br>`;
         h += `&nbsp;&nbsp;Form(s) of self-harm: ${(p.headsss.suicide.forms && p.headsss.suicide.forms.length) ? esc(p.headsss.suicide.forms.join(', ')) : ph('not applicable')}<br>`;
         h += `&nbsp;&nbsp;Assessment coverage: ${fieldVal(p.headsss.suicide.assessmentCoverage)}<br>`;
-        h += `&nbsp;&nbsp;PRT criteria met: ${p.headsss.suicide.prtCriteriaMet ? '<span style="color:#dc2626;font-weight:bold">⚠️ Yes</span>' : 'No'} | Same-day PRT referral made: ${p.headsss.suicide.prtReferralMade ? 'Yes' : 'No'}<br>`;
+        h += `&nbsp;&nbsp;PRT criteria met: ${p.headsss.suicide.prtCriteriaMet ? '<span style="color:#b91c1c;font-weight:bold">⚠️ Yes</span>' : 'No'} | Same-day PRT referral made: ${p.headsss.suicide.prtReferralMade ? 'Yes' : 'No'}<br>`;
         h += `&nbsp;&nbsp;CAMHS crisis/liaison: ${fieldVal(p.headsss.suicide.camhsCrisis)}<br>`;
         h += `&nbsp;&nbsp;Section 136: ${fieldVal(p.headsss.suicide.section136)}<br>`;
         h += `&nbsp;&nbsp;Consent for CAMHS referral: ${fieldVal(p.headsss.suicide.consentBy)}`;
@@ -502,8 +502,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (p.headsss.safety.countylines) sfFlags.push('County lines');
         if (p.headsss.safety.cse) sfFlags.push('CSE concern');
         const sfText = sfFlags.length
-            ? `<span style="color:#dc2626;font-weight:bold">⚠️ POSITIVE: ${sfFlags.join(', ')}</span>`
-            : `<span style="color:#16a34a">No concerns identified</span>`;
+            ? `<span style="color:#b91c1c;font-weight:bold">⚠️ POSITIVE: ${sfFlags.join(', ')}</span>`
+            : `<span style="color:#15803d">No concerns identified</span>`;
         h += `Safety: ${sfText}${p.headsss.safety.notes ? ' — ' + esc(p.headsss.safety.notes) : ''}<br>`;
 
         // MENTAL STATE EXAMINATION
@@ -519,8 +519,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (p.mse.content.hallVisual) tcFlags.push('Hallucinations (visual)');
         if (p.mse.content.delusions) tcFlags.push('Delusions');
         const tcText = tcFlags.length
-            ? `<span style="color:#dc2626;font-weight:bold">⚠️ POSITIVE: ${tcFlags.join(', ')}</span>`
-            : `<span style="color:#16a34a">No abnormal thought content identified</span>`;
+            ? `<span style="color:#b91c1c;font-weight:bold">⚠️ POSITIVE: ${tcFlags.join(', ')}</span>`
+            : `<span style="color:#15803d">No abnormal thought content identified</span>`;
         h += `Thought content: ${tcText}<br>`;
         h += `Insight: ${fieldVal(p.mse.insight)}<br>`;
         h += `Risk summary: ${fieldVal(p.mse.riskSummary)}<br>`;
@@ -528,9 +528,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // RISK STRATIFICATION
         h += heading('RISK STRATIFICATION');
         let riskText;
-        if (p.risk.level === 'HIGH') riskText = `<span style="color:#dc2626;font-weight:bold">HIGH RISK</span>`;
-        else if (p.risk.level === 'MODERATE') riskText = `<span style="color:#d97706;font-weight:bold">MODERATE RISK</span>`;
-        else if (p.risk.level === 'LOW') riskText = `<span style="color:#16a34a;font-weight:bold">LOW RISK</span>`;
+        if (p.risk.level === 'HIGH') riskText = `<span style="color:#b91c1c;font-weight:bold">HIGH RISK</span>`;
+        else if (p.risk.level === 'MODERATE') riskText = `<span style="color:#b45309;font-weight:bold">MODERATE RISK</span>`;
+        else if (p.risk.level === 'LOW') riskText = `<span style="color:#15803d;font-weight:bold">LOW RISK</span>`;
         else riskText = ph('not assessed');
         h += `Risk level: ${riskText}<br>`;
         h += `Rationale: ${fieldVal(p.risk.rationale)}<br>`;
@@ -544,7 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
         h += `Safety plan completed: ${fieldVal(p.plan.safetyPlan)}<br>`;
 
         h += `<br>Self-harm forms (if applicable): ${(p.headsss.suicide.forms && p.headsss.suicide.forms.length) ? esc(p.headsss.suicide.forms.join(', ')) : ph('not applicable')}<br>`;
-        h += `PRT referral criteria met: ${p.headsss.suicide.prtCriteriaMet ? '<span style="color:#dc2626;font-weight:bold">⚠️ Yes</span>' : ph('none met')}<br>`;
+        h += `PRT referral criteria met: ${p.headsss.suicide.prtCriteriaMet ? '<span style="color:#b91c1c;font-weight:bold">⚠️ Yes</span>' : ph('none met')}<br>`;
         h += `Consent obtained: ${fieldVal(p.headsss.suicide.consentBy)} | Consented by: ${fieldVal(p.headsss.suicide.consentBy)} | Obtained by: ${fieldVal(p.headsss.suicide.consentObtainedBy)}<br>`;
 
         // OUTCOME & DISPOSITION

@@ -48,12 +48,14 @@ function copyRichText() {
 document.addEventListener('DOMContentLoaded', () => {
     const DATA_VERSION = '1.0';
     const STORAGE_KEY = 'paed_mh_data';
+    // Entries live in sessionStorage only, so they go when the tab closes. Remove any copy an older version left on the device.
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
 
     // --- DATA STORE ---
     let data = {
         _version: DATA_VERSION,
         patient: {
-            name: '', dob: '', age: '', gender: '', nhs: '', attending: '',
+            name: '', dob: '', age: '', gender: '', attending: '',
             presenting: '', time: '', referral: ''
         },
         safeguarding: {
@@ -105,13 +107,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- LOCAL STORAGE ---
     function saveState() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         const status = getEl('saveStatus');
         if (status) {
             status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Saved';
             clearTimeout(window._saveTimeout);
             window._saveTimeout = setTimeout(() => {
-                status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Auto-save';
+                status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Cleared when tab closes';
             }, 1200);
         }
     }
@@ -129,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function loadState() {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = sessionStorage.getItem(STORAGE_KEY);
         if (saved) {
             try {
                 const parsed = JSON.parse(saved);
@@ -150,7 +152,6 @@ document.addEventListener('DOMContentLoaded', () => {
         setVal('p_dob', p.patient.dob);
         setVal('p_age', p.patient.age);
         setVal('p_gender', p.patient.gender);
-        setVal('p_nhs', p.patient.nhs);
         setVal('p_attending', p.patient.attending);
         setVal('p_presenting', p.patient.presenting);
         setVal('p_time', p.patient.time);
@@ -272,7 +273,6 @@ document.addEventListener('DOMContentLoaded', () => {
         bind('p_dob', data.patient, 'dob');
         bind('p_age', data.patient, 'age');
         bindChange('p_gender', data.patient, 'gender');
-        bind('p_nhs', data.patient, 'nhs');
         bindChange('p_attending', data.patient, 'attending');
         bind('p_presenting', data.patient, 'presenting');
         bind('p_time', data.patient, 'time');
@@ -407,7 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         getEl('resetData').addEventListener('click', () => {
             if (confirm('Reset form? All data will be lost.')) {
-                localStorage.removeItem(STORAGE_KEY);
+                sessionStorage.removeItem(STORAGE_KEY);
                 location.reload();
             }
         });
@@ -445,7 +445,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // PATIENT DETAILS
         h += heading('PATIENT DETAILS');
         h += `Name: ${fieldVal(p.patient.name)} | DOB: ${fieldVal(p.patient.dob)} | Age: ${fieldVal(p.patient.age)} | Gender: ${fieldVal(p.patient.gender)}<br>`;
-        h += `NHS Number: ${fieldVal(p.patient.nhs)} | Attending with: ${fieldVal(p.patient.attending)} | Referral: ${fieldVal(p.patient.referral)}<br>`;
+        h += `Attending with: ${fieldVal(p.patient.attending)} | Referral: ${fieldVal(p.patient.referral)}<br>`;
         h += `Time of Presentation: ${fieldVal(p.patient.time)}<br>`;
         h += `Presenting complaint: ${fieldVal(p.patient.presenting)}<br>`;
 
